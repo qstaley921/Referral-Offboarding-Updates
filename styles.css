@@ -140,7 +140,8 @@
 }
 
 .ref-page-copy-btn.copied {
-  background: #5dd179 !important;
+  background: #5eb9e8 !important;
+  color: #ffffff !important;
 }
 
 .ref-page-copy-btn i {
