@@ -140,8 +140,10 @@
 
 /* Copy Button */
 .ref-page-copy-btn {
-  background: var(--brand-main) !important;
-  border: none !important;
+  background: rgba(255, 255, 255, 0.15) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
   border-radius: 4px !important;
   color: rgba(255, 255, 255, 0.85) !important;
   font-size: 1.8225rem;
@@ -151,10 +153,12 @@
   padding: 0.75rem 2rem;
   width: 50%;
   min-width: 250px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 .ref-page-copy-btn:hover {
-  background: var(--brand-main-90) !important;
+  background: rgba(255, 255, 255, 0.25) !important;
+  border: 1px solid rgba(255, 255, 255, 0.4) !important;
 }
 
 .ref-page-copy-btn.copied {
