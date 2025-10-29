@@ -29,6 +29,13 @@
   flex-direction: column;
 }
 
+/* Results portlet - no padding, full bleed */
+.ref-page-two-col-box:has(.ref-page-results-list),
+.portlet.portlet-fit.ref-page-two-col-box:has(.ref-page-results-list) {
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
 /* Refer Section - PGI Variant */
 
 /* Logo */
@@ -158,4 +165,222 @@
 
 .ref-page-link-stats strong {
   color: var(--brand-main);
+}
+
+/* Results Section */
+
+/* Results List Wrapper */
+.ref-page-results-list-wrapper {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Results List */
+.ref-page-results-list {
+  height: 100%;
+  overflow-y: scroll;
+  padding-bottom: 80px;
+  width: calc(100% + 20px);
+  padding-right: 20px;
+}
+
+/* Gradient Overlay */
+.ref-page-results-gradient {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 1) 100%);
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Result Entry */
+.ref-page-result-entry {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  gap: 1rem;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.ref-page-result-entry.inactive {
+  background-color: #f5f5f5;
+}
+
+.ref-page-result-rank {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #333;
+  min-width: 80px;
+  text-align: center;
+}
+
+.ref-page-result-info {
+  flex: 1;
+}
+
+.ref-page-result-name {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #2d2d2d;
+  margin-bottom: 0.5rem;
+}
+
+.ref-page-result-dates {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.ref-page-result-badge {
+  background-color: #6a6a6a;
+  color: white;
+  padding: 0.25rem 0.5rem;
+  border-radius: 3px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.ref-page-result-date {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.ref-page-result-earnings {
+  background-color: #7bc67e;
+  color: white;
+  font-size: 1.75rem;
+  font-weight: 700;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  min-width: 120px;
+  text-align: center;
+}
+
+/* Result Divider */
+.ref-page-result-divider {
+  display: flex;
+  align-items: center;
+  margin: 1.5rem 0;
+  position: relative;
+}
+
+.ref-page-result-divider::before,
+.ref-page-result-divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 2px dashed #999;
+}
+
+.ref-page-result-divider span {
+  background-color: #6a6a6a;
+  color: white;
+  padding: 0.5rem 1.5rem;
+  margin: 0 1rem;
+  border-radius: 4px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Results Footer */
+.ref-page-results-footer {
+  background-color: #f5f5f5;
+  padding: 15px;
+  border-radius: 4px;
+  margin-top: auto;
+  border-top: 1px solid #d0d0d0;
+}
+
+.ref-page-results-stats {
+  display: flex;
+  justify-content: space-around;
+  gap: 1rem;
+  position: relative;
+}
+
+/* Sliding background */
+.ref-page-slider-bg {
+  position: absolute;
+  background-color: #e8e8e8;
+  border: 1px solid #d0d0d0;
+  border-radius: 6px !important;
+  transition: all 0.3s ease;
+  pointer-events: none;
+  z-index: 0;
+  top: 0;
+  bottom: 0;
+  width: calc(25% - 0.5rem);
+  left: 0;
+}
+
+/* Slide to invites position when active */
+.ref-page-results-stats:has(.ref-page-result-stat[data-type="invites"].active) .ref-page-slider-bg {
+  left: calc(25% + 0.5rem);
+}
+
+/* Also slide on hover */
+.ref-page-results-stats:has(.ref-page-result-stat[data-type="invites"]:hover) .ref-page-slider-bg {
+  left: calc(25% + 0.5rem);
+}
+
+.ref-page-result-stat {
+  flex: 1;
+  text-align: center;
+  background: transparent;
+  border: none;
+  padding: 1rem;
+  cursor: default;
+  position: relative;
+  z-index: 1;
+}
+
+.ref-page-result-stat.clickable {
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 6px !important;
+  border: 1px solid transparent;
+}
+
+.ref-page-stat-number {
+  font-size: 4rem;
+  font-weight: 700;
+  color: #5a5a5a;
+  line-height: 1;
+  margin-bottom: 5px;
+}
+
+.ref-page-result-stat.clickable.active .ref-page-stat-number {
+  color: var(--brand-third);
+}
+
+.ref-page-stat-number.gray {
+  color: #5a5a5a;
+}
+
+.ref-page-stat-number.credits {
+  color: #4caf50;
+}
+
+.ref-page-stat-number.earned {
+  color: #5a5a5a;
+}
+
+.ref-page-stat-number .currency {
+  font-size: 3rem;
+  vertical-align: baseline;
+  margin-top: auto;
+}
+
+.ref-page-stat-number .suffix {
+  font-size: 3rem;
+}
+
+.ref-page-stat-label {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #2d2d2d;
 }
