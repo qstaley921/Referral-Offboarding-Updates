@@ -85,6 +85,19 @@ function updateFooterCounts() {
 }
 
 // ============================================
+// FORMAT DATE
+// ============================================
+function formatDate(dateString) {
+  if (!dateString) return '';
+  const date = new Date(dateString);
+  const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+  const month = months[date.getMonth()];
+  const day = date.getDate().toString().padStart(2, '0');
+  const year = date.getFullYear().toString().slice(-2);
+  return `${month} ${day}, ${year}`;
+}
+
+// ============================================
 // RENDER RESULTS LIST
 // ============================================
 function renderResultsList(type = 'referrals') {
@@ -97,18 +110,28 @@ function renderResultsList(type = 'referrals') {
   // Render each entry
   data.forEach((person, index) => {
     const entry = document.createElement('div');
-    entry.className = 'ref-page-result-entry';
+    const rankNumber = data.length - index;
+    const rankPadded = rankNumber.toString().padStart(2, '0');
+    const digit1 = rankPadded[0];
+    const digit2 = rankPadded[1];
+    const isFirst = index === 0;
+
+    entry.className = `ref-page-result-entry${isFirst ? ' first' : ''}`;
 
     entry.innerHTML = `
-      <div class="ref-page-result-rank">${data.length - index}</div>
+      <div class="ref-page-result-rank">
+        <span class="ref-page-rank-digit-1">${digit1}</span><span class="ref-page-rank-digit-2">${digit2}</span>
+      </div>
       <div class="ref-page-result-info">
-        <div class="ref-page-result-name">${person.name}</div>
+        <span class="ref-page-result-name">${person.name}</span>
         <div class="ref-page-result-dates">
-          <span class="ref-page-result-badge">Invited</span>
-          <span class="ref-page-result-date">${person.referredDate}</span>
+          <div class="ref-page-chip-group">
+            <span class="ref-page-result-badge">Invited</span><span class="ref-page-result-date">${formatDate(person.referredDate)}</span>
+          </div>
           ${person.joinedDate ? `
-            <span class="ref-page-result-badge">Joined</span>
-            <span class="ref-page-result-date">${person.joinedDate}</span>
+            <div class="ref-page-chip-group">
+              <span class="ref-page-result-badge">Joined</span><span class="ref-page-result-date">${formatDate(person.joinedDate)}</span>
+            </div>
           ` : ''}
         </div>
       </div>
