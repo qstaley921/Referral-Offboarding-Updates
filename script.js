@@ -193,7 +193,7 @@ function initMessage() {
   const messageBox = document.getElementById('invite-message');
   const referralUrl = 'https://referralprogr.am/pgi/raybecker';
 
-  messageBox.innerHTML = `Here's a link to get started with The Practice Growth Institute, the practice consultant I was telling you about!<br><br><a href="${referralUrl}" target="_blank" rel="noopener noreferrer">${referralUrl}</a>`;
+  messageBox.innerHTML = `<div class="ref-page-message-text">Here's a link to get started with The Practice Growth Institute, the practice consultant I was telling you about!<br><br><a href="${referralUrl}" target="_blank" rel="noopener noreferrer">${referralUrl}</a></div>`;
 }
 
 // Copy to clipboard functionality
