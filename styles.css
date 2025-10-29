@@ -296,8 +296,8 @@
 }
 
 .ref-page-results-stats {
-  display: flex;
-  justify-content: space-around;
+  display: grid;
+  grid-template-columns: 0.8fr 0.8fr 1.2fr 1.2fr;
   gap: 1rem;
   position: relative;
 }
@@ -313,22 +313,10 @@
   z-index: 0;
   top: 0;
   bottom: 0;
-  width: calc(25% - 0.5rem);
-  left: 0;
-}
-
-/* Slide to invites position when active */
-.ref-page-results-stats:has(.ref-page-result-stat[data-type="invites"].active) .ref-page-slider-bg {
-  left: calc(25% + 0.5rem);
-}
-
-/* Also slide on hover */
-.ref-page-results-stats:has(.ref-page-result-stat[data-type="invites"]:hover) .ref-page-slider-bg {
-  left: calc(25% + 0.5rem);
+  /* Width and left position set by JavaScript */
 }
 
 .ref-page-result-stat {
-  flex: 1;
   text-align: center;
   background: transparent;
   border: none;
@@ -336,6 +324,7 @@
   cursor: default;
   position: relative;
   z-index: 1;
+  min-width: 0;
 }
 
 .ref-page-result-stat.clickable {
@@ -383,4 +372,7 @@
   font-size: 1.35rem;
   font-weight: 600;
   color: #2d2d2d;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }

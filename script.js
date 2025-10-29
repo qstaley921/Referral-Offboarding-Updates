@@ -120,6 +120,25 @@ function renderResultsList(type = 'referrals') {
 }
 
 // ============================================
+// UPDATE SLIDER POSITION
+// ============================================
+function updateSliderPosition() {
+  const activeButton = document.querySelector('.ref-page-result-stat.clickable.active');
+  const slider = document.querySelector('.ref-page-slider-bg');
+
+  if (activeButton && slider) {
+    const buttonRect = activeButton.getBoundingClientRect();
+    const containerRect = activeButton.parentElement.getBoundingClientRect();
+
+    const left = buttonRect.left - containerRect.left;
+    const width = buttonRect.width;
+
+    slider.style.left = `${left}px`;
+    slider.style.width = `${width}px`;
+  }
+}
+
+// ============================================
 // BUTTON CLICK HANDLERS
 // ============================================
 function initResultsButtons() {
@@ -132,12 +151,39 @@ function initResultsButtons() {
       // Add active to clicked button
       this.classList.add('active');
 
+      // Update slider position
+      updateSliderPosition();
+
       // Render the appropriate list
       const type = this.getAttribute('data-type');
       renderResultsList(type);
     });
+
+    // Update slider on hover
+    button.addEventListener('mouseenter', function() {
+      const slider = document.querySelector('.ref-page-slider-bg');
+      const buttonRect = this.getBoundingClientRect();
+      const containerRect = this.parentElement.getBoundingClientRect();
+
+      const left = buttonRect.left - containerRect.left;
+      const width = buttonRect.width;
+
+      slider.style.left = `${left}px`;
+      slider.style.width = `${width}px`;
+    });
+
+    button.addEventListener('mouseleave', function() {
+      // Return to active button position
+      updateSliderPosition();
+    });
   });
+
+  // Initial slider position
+  updateSliderPosition();
 }
+
+// Update slider on window resize
+window.addEventListener('resize', updateSliderPosition);
 
 // ============================================
 // REFER SECTION
