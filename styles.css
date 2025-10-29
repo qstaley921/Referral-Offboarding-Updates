@@ -1,0 +1,160 @@
+/* Referral Offboarding Updates - Custom Styles */
+
+/* Two Column Section */
+.ref-page-two-col-row {
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.ref-page-two-col-header {
+  padding: 0 2rem;
+  margin-bottom: 1rem;
+  color: #2d2d2d !important;
+}
+
+.ref-page-two-col-box {
+  padding: 2rem !important;
+  height: 450px;
+  background: white;
+  border: 1px solid #d0d0d0;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Override portlet-fit's default padding */
+.portlet.portlet-fit.ref-page-two-col-box {
+  padding: 2rem !important;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Refer Section - PGI Variant */
+
+/* Logo */
+.ref-page-logo-container {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.ref-page-logo {
+  max-width: 200px;
+  height: auto;
+}
+
+/* Copy Instructions */
+.ref-page-copy-instructions {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.ref-page-copy-large {
+  display: block;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--brand-main);
+  line-height: 1.3;
+}
+
+.ref-page-copy-small {
+  display: block;
+  font-size: 1.5rem;
+  color: #666;
+  margin-top: 0.5rem;
+}
+
+/* Message Wrapper */
+.ref-page-message-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  flex: 1;
+}
+
+.ref-page-message-card {
+  width: 75%;
+  min-width: 300px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 6px !important;
+  overflow: hidden;
+  box-shadow: 0 3px 20px rgba(0, 0, 0, 0.18);
+}
+
+/* Message Box */
+.ref-page-invite-message-box {
+  background: linear-gradient(135deg, var(--brand-main) 0%, var(--brand-second) 100%);
+  padding: 2rem;
+  flex: 1;
+  line-height: 1.6;
+  color: #ffffff;
+  white-space: normal;
+  word-wrap: break-word;
+  min-height: 150px;
+  border-radius: 6px 6px 0 0 !important;
+  border: 1px solid var(--brand-main);
+  border-bottom: none;
+  font-size: 1.5rem;
+}
+
+.ref-page-invite-message-box a {
+  color: #ffffff !important;
+  text-decoration: underline !important;
+  word-break: break-all;
+}
+
+.ref-page-invite-message-box a:hover {
+  color: #ffffff !important;
+  text-decoration: underline !important;
+}
+
+/* Message Footer */
+.ref-page-message-footer {
+  background: linear-gradient(135deg, var(--brand-second) 0%, #000000 100%);
+  padding: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 0 0 6px 6px !important;
+  border: 1px solid var(--brand-main);
+  border-top: none;
+}
+
+/* Copy Button */
+.ref-page-copy-btn {
+  background: rgba(255, 255, 255, 0.85) !important;
+  border: none !important;
+  border-radius: 4px !important;
+  color: var(--brand-main) !important;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0.75rem 2rem;
+  width: 100%;
+}
+
+.ref-page-copy-btn:hover {
+  background: rgba(255, 255, 255, 0.95) !important;
+}
+
+.ref-page-copy-btn.copied {
+  background: #5dd179 !important;
+}
+
+.ref-page-copy-btn i {
+  margin-right: 0.5rem;
+}
+
+/* Link Stats */
+.ref-page-link-stats {
+  text-align: center;
+  color: #666;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.ref-page-link-stats strong {
+  color: var(--brand-main);
+}

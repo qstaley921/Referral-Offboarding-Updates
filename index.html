@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<!--[if IE 8]> <html lang="en" class="ie8 no-js"> <![endif]-->
+<!--[if IE 9]> <html lang="en" class="ie9 no-js"> <![endif]-->
+<!--[if !IE]><!-->
+<html lang="en">
+  <!--<![endif]-->
+
+  <!-- BEGIN HEAD -->
+
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>The Practice Growth Institute Membersite</title>
+    <meta
+      content="The Practice Growth Institute Membersite"
+      name="description"
+    />
+    <meta content="The Practice - Development Team" name="author" />
+
+    <!-- Mobile Device Meta Info -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+    <meta name="application-name" content="PGIMembers" />
+    <meta name="apple-mobile-web-app-title" content="PGIMembers" />
+    <link
+      rel="apple-touch-icon"
+      href="/shortcut_img/pgi_logo_touch-icon-iphone-retina.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="152x152"
+      href="/shortcut_img/pgi_logo_touch-icon-ipad.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/shortcut_img/pgi_logo_touch-icon-iphone-retina.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="167x167"
+      href="/shortcut_img/pgi_logo_touch-icon-ipad-retina.png"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      href="/shortcut_img/pgi_logo_touch-icon-iphone-retina.png"
+    />
+    <link
+      rel="stylesheet"
+      href="//fonts.googleapis.com/css?family=Lato:300,400,700,900,300italic,400italic,700italic,900italic"
+    />
+
+    <style type="text/css">
+      :root {
+        --brand-main: #1b3769;
+        --brand-main-90: rgba(27, 55, 105, 0.9);
+        --brand-main-80: rgba(27, 55, 105, 0.8);
+        --brand-main-70: rgba(27, 55, 105, 0.7);
+        --brand-main-60: rgba(27, 55, 105, 0.6);
+        --brand-main-50: rgba(27, 55, 105, 0.5);
+        --brand-main-40: rgba(27, 55, 105, 0.4);
+        --brand-main-30: rgba(27, 55, 105, 0.3);
+        --brand-main-20: rgba(27, 55, 105, 0.2);
+        --brand-main-10: rgba(27, 55, 105, 0.1);
+        --brand-second: #081221;
+        --brand-second-90: rgba(8, 18, 33, 0.9);
+        --brand-second-80: rgba(8, 18, 33, 0.8);
+        --brand-second-70: rgba(8, 18, 33, 0.7);
+        --brand-second-60: rgba(8, 18, 33, 0.6);
+        --brand-second-50: rgba(8, 18, 33, 0.5);
+        --brand-second-40: rgba(8, 18, 33, 0.4);
+        --brand-second-30: rgba(8, 18, 33, 0.3);
+        --brand-second-20: rgba(8, 18, 33, 0.2);
+        --brand-second-10: rgba(8, 18, 33, 0.1);
+        --brand-third: #1099d6;
+        --brand-third-90: rgba(16, 153, 214, 0.9);
+        --brand-third-80: rgba(16, 153, 214, 0.8);
+        --brand-third-70: rgba(16, 153, 214, 0.7);
+        --brand-third-60: rgba(16, 153, 214, 0.6);
+        --brand-third-50: rgba(16, 153, 214, 0.5);
+        --brand-third-40: rgba(16, 153, 214, 0.4);
+        --brand-third-30: rgba(16, 153, 214, 0.3);
+        --brand-third-20: rgba(16, 153, 214, 0.2);
+        --brand-third-10: rgba(16, 153, 214, 0.1);
+        --brand-fourth: #d1242c;
+        --brand-fourth-90: rgba(209, 36, 44, 0.9);
+        --brand-fourth-80: rgba(209, 36, 44, 0.8);
+        --brand-fourth-70: rgba(209, 36, 44, 0.7);
+        --brand-fourth-60: rgba(209, 36, 44, 0.6);
+        --brand-fourth-50: rgba(209, 36, 44, 0.5);
+        --brand-fourth-40: rgba(209, 36, 44, 0.4);
+        --brand-fourth-30: rgba(209, 36, 44, 0.3);
+        --brand-fourth-20: rgba(209, 36, 44, 0.2);
+        --brand-fourth-10: rgba(209, 36, 44, 0.1);
+        --brand-fifth: #a1abbb;
+        --brand-fifth-90: rgba(161, 171, 187, 0.9);
+        --brand-fifth-80: rgba(161, 171, 187, 0.8);
+        --brand-fifth-70: rgba(161, 171, 187, 0.7);
+        --brand-fifth-60: rgba(161, 171, 187, 0.6);
+        --brand-fifth-50: rgba(161, 171, 187, 0.5);
+        --brand-fifth-40: rgba(161, 171, 187, 0.4);
+        --brand-fifth-30: rgba(161, 171, 187, 0.3);
+        --brand-fifth-20: rgba(161, 171, 187, 0.2);
+        --brand-fifth-10: rgba(161, 171, 187, 0.1);
+        --brand-sixth: #e8e8e8;
+        --brand-sixth-90: rgba(232, 232, 232, 0.9);
+        --brand-sixth-80: rgba(232, 232, 232, 0.8);
+        --brand-sixth-70: rgba(232, 232, 232, 0.7);
+        --brand-sixth-60: rgba(232, 232, 232, 0.6);
+        --brand-sixth-50: rgba(232, 232, 232, 0.5);
+        --brand-sixth-40: rgba(232, 232, 232, 0.4);
+        --brand-sixth-30: rgba(232, 232, 232, 0.3);
+        --brand-sixth-20: rgba(232, 232, 232, 0.2);
+        --brand-sixth-10: rgba(232, 232, 232, 0.1);
+        --brand-gray-base: #081221;
+        --brand-success: #1099d6;
+        --brand-info: #1b3769;
+        --brand-warning: #f1c40f;
+        --brand-danger: #d1242c;
+      }
+    </style>
+    <style>
+      .pw_parent {
+          position: relative;
+      }
+      .pw_child{
+          position: absolute;
+          background-color: gray;
+          font-size: 1.2em;
+          top: 0em;
+          width:100%;
+          text-align:center;
+          color:white;
+          font-weight:400;
+          z-index:1;
+          padding:.5em
+          display:iblock;
+          /*display:none;*/
+      }
+    </style>
+
+    <link
+      rel="stylesheet"
+      href="https://members.mypgi.com/min/g=pgi-ms-css?v=0.62"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <!-- BEGIN SCRIPTS -->
+    <!-- SHOULD BE FIRST JS THAT RUNS just logged in js -->
+    <script type="text/javascript">
+      if (
+        document.cookie.split(";").filter(function (item) {
+          // if just logged in cookie is not set, then set it to 'yes'
+          return (session_cookie = item.indexOf("just_logged_in") >= 0);
+        }).length
+      ) {
+        //document.cookie = 'just_logged_in=no;path=/';
+      } else {
+        document.cookie = "just_logged_in=yes;path=/";
+      }
+    </script>
+
+    <!-- Install Hotjar Tracking Code -->
+    <script>
+      (function (c, s, q, u, a, r, e) {
+        c.hj =
+          c.hj ||
+          function () {
+            (c.hj.q = c.hj.q || []).push(arguments);
+          };
+        c._hjSettings = { hjid: a };
+        r = s.getElementsByTagName("head")[0];
+        e = s.createElement("script");
+        e.async = true;
+        e.src = q + c._hjSettings.hjid + u;
+        r.appendChild(e);
+      })(
+        window,
+        document,
+        "https://static.hj.contentsquare.net/c/csq-",
+        ".js",
+        6417556
+      );
+    </script>
+
+    <!-- adding global javascript variables -->
+    <script type="text/javascript">
+      var envConfig = {
+        si_cookie_dom: ".mypgi.com",
+        simembers_url: "https:\/\/members.mypgi.com",
+        simembers_old_url: "https:\/\/www.simembers.com",
+      };
+      var just_logged_in = Boolean(
+        document.cookie.split(";").filter(function (item) {
+          return (session_cookie = item.indexOf("just_logged_in=yes") >= 0);
+        }).length
+      );
+    </script>
+
+    <!-- js versioning variable to help clients browsers download new js (change version when adding/updating js) -->
+
+    <!-- OLD IE PLUGINS -->
+    <!--[if lt IE 9]>
+      <script src="https://members.mypgi.com/min/g=new-ms-js-ie-fix"></script
+    ><![endif]-->
+
+    <!-- minified and combined js -->
+    <script src="https://members.mypgi.com/min/g=new-ms-js?v=0.62"></script>
+    <!-- load font awesome outside of min -->
+    <script
+      type="text/javascript"
+      src="https://kit.fontawesome.com/425aa9ca2c.js"
+    ></script>
+
+    <!-- END HEAD -->
+  </head>
+  <body>
+
+    <!-- BEGIN QUICK NAV -->
+<nav class="quick-nav">
+
+    <a class="quick-nav-trigger" href="https://members.mypgi.com/auth/">
+        <span ></span>
+    </a>
+    <span aria-hidden="true" class="quick-nav-bg"></span>
+
+</nav>
+
+</div>
+    <div class="page-wrapper">
+        <div class="page-wrapper-row">
+            <div class="page-wrapper-top">
+
+                <!-- BEGIN HEADER -->
+                <div class="page-header">
+
+                    <!-- BEGIN HEADER TOP -->
+                    <div class="page-header-top">
+                        <div class="container-fluid">
+
+                            <!-- BEGIN LOGO -->
+                            <div class="page-logo">
+                                <a href="https://members.mypgi.com">
+                                                                                                            <img src="https://ie.siobj.co/siteimages/members-mypgi-com/public_html/webroot/img/common/pgi-logo-long.png" alt="Logo" style="width: 210px;margin-top: 8px;">
+                                </a>
+                            </div>
+                            <!-- END LOGO -->
+
+                            <!-- BEGIN RESPONSIVE MENU TOGGLER -->
+                            <a href="javascript:;" class="menu-toggler"></a>
+                            <!-- END RESPONSIVE MENU TOGGLER -->
+
+                            <!-- BEGIN TOP NAVIGATION MENU -->
+                            <div class="top-menu">
+                                <ul class="nav navbar-nav pull-right">
+                                                                        
+                                                                        <li id="doctor_kolbe" style="margin-top:-3px;">
+                                        <a class="ajax-modal-trigger btn btn-outline dark" data-toggle="modal"
+                                            href="#ajax-modal" target="_blank"
+                                            data-url="https://members.mypgi.com/modal/kolbe_doctor/"
+                                            style="border: none; margin-top: 0px; padding: 0px; width:45px;border-radius:5px !important;"
+                                            target="_blank" href="#">
+                                            <div class="row" style="width:45px;padding:0px;margin:0px;">
+                                                                                                <div class="col-xs-3" style="padding:0px;height:38px;overflow:hidden;">
+                                                    <img src="https://ie.siobj.co/siteimages/members-mypgi-com/public_html/webroot/Kolbe/fact_finder/4_thumbnail.png"
+                                                        alt="" style="width: 100%; filter:url(#svgBlur);" />
+                                                </div>
+                                                <div class="col-xs-3" style="padding:0px;height:38px;overflow:hidden;">
+                                                    <img src="https://ie.siobj.co/siteimages/members-mypgi-com/public_html/webroot/Kolbe/follow_thru/2_thumbnail.png"
+                                                        alt="" style="width: 100%; filter:url(#svgBlur);" />
+                                                </div>
+                                                <div class="col-xs-3" style="padding:0px;height:38px;overflow:hidden;">
+                                                    <img src="https://ie.siobj.co/siteimages/members-mypgi-com/public_html/webroot/Kolbe/quick_start/7_thumbnail.png"
+                                                        alt="" style="width: 100%; filter:url(#svgBlur);" />
+                                                </div>
+                                                <div class="col-xs-3" style="padding:0px;height:38px;overflow:hidden;">
+                                                    <img src="https://ie.siobj.co/siteimages/members-mypgi-com/public_html/webroot/Kolbe/implementor/6_thumbnail.png"
+                                                        alt="" style="width: 100%; filter:url(#svgBlur);" />
+                                                </div>
+                                            </div>
+
+                                            <svg style="position: absolute; top: -99999px"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <filter id="svgBlur" x="-5%" y="-5%" width="110%" height="110%">
+                                                    <feGaussianBlur in="SourceGraphic" stdDeviation="1,0" />
+                                                </filter>
+                                            </svg>
+
+                                            <div class="text-center" style="font-size:0.95em;">
+                                                4-2-7-6                                            </div>
+                                        </a>
+                                    </li>
+
+                                    <li class="droddown dropdown-separator">
+                                        <span class="separator"></span>
+                                    </li>
+                                    
+                                    <!-- Critical Alerts -->
+                                                                        <style>
+#header_notification_bar .fa-bell {
+    font-size: 35px;
+    color: var(--brand-second);
+}
+
+#header_notification_bar .fa-bell:hover {
+    color: var(--brand-third);
+}
+</style>
+<li class="dropdown dropdown-extended dropdown-notification dropdown-dark" id="header_notification_bar">
+    <a href="javascript:;" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="true"
+        aria-expanded="false">
+        <i class="fa-duotone fa-bell"></i>
+        <span class="badge badge-default" style="margin-right:17px;">0</span>
+    </a>
+    <ul class="dropdown-menu">
+        <li>
+            <div class="slimScrollDiv" style="position: relative; overflow: hidden; width: auto; max-height: 250px;">
+                <ul class="dropdown-menu-list scroller" style="max-height: 250px; overflow-y: scroll; width: auto;" data-handle-color="#637283" data-initialized="1">
+                                        <li>
+                        <a>
+                            <span class="details">
+                                <span class="label label-sm label-icon font-green">
+                                    <i class="fad fa-thumbs-up"></i>
+                                </span>
+                                No Alerts at this time
+                            </span>
+                        </a>
+                    </li>
+                                    </ul>
+                <div class="slimScrollBar"
+                    style="background: rgb(99, 114, 131); width: 7px; position: absolute; top: 0px; opacity: 0.4; display: none; border-radius: 7px; z-index: 99; right: 1px; height: 121.359px;">
+                </div>
+                <div class="slimScrollRail"
+                    style="width: 7px; height: 100%; position: absolute; top: 0px; display: none; border-radius: 7px; background: rgb(234, 234, 234); opacity: 0.2; z-index: 90; right: 1px;">
+                </div>
+            </div>
+        </li>
+    </ul>
+</li>                                    <li class="droddown dropdown-separator">
+                                        <span class="separator"></span>
+                                    </li>
+                                    
+                                    <!-- BEGIN USER PROFILE -->
+                                    <li class="dropdown dropdown-user dropdown-dark">
+    <a href="javascript:;" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="true">
+        <span class="username username-hide-mobile">
+            <strong>Ray Becker</strong>
+        </span>
+                    <img style="height: 40px; width: 40px; margin-left: 10px;" alt="" class="img-circle" src="https://members.mypgi.com/user_uploads/images/profile/30828.jpg" >
+                <i class="fas fa-caret-down" style="margin-left: -6px; font-size: 20px;"></i>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-default">
+        <!--li>
+            <a href="https://members.mypgi.com/calendar"> <i class="icon-calendar"></i>  Calendar</a>
+        </li-->
+        <li>
+                            <!--a href="https://team.mypgi.com/profile/general"> <i class="fa fa-user"></i>  Personal Profile</a-->
+                            <a href="https://members.mypgi.com/account/manage"> <i class="fa fa-user"></i>  Personal Profile</a>
+                    </li>
+        <li>
+            <a href="https://members.mypgi.com/account/practice-profile"> <i class="fa fa-building"></i>  Business/Practice Profile</a>
+        </li>
+        <!--li>
+            <a href="https://members.mypgi.com/account/preferred-timezone"> <i class="fa fa-clock-o"></i>  Time Zone Settings</a>
+        </li-->
+         <li class="divider"></li>
+        <li>
+            <a href="https://members.mypgi.com/team-manage"> <i class="fa fa-users"></i> Manage My Team</a>
+        </li>
+		<!--li>
+            <a href="https://support.simembers.com" target="_blank" class="trackActivity" data-tracking-data='[{"track_code":"member_support","entity_nsid":3612,"contact_nsid":30828,"user_ip":"162.235.54.129","si_login":"704"}]' data-tracking-url='https://services.mypgi.com/TrackingActivities/saveTrackingData/'> <i class="fa fa-support"></i> Member Support</a>
+        </li-->
+                <li>
+                            <a href="https://members.mypgi.com/account/summary" class="trackActivity" data-tracking-data='[{"track_code":"update_payment_information","entity_nsid":3612,"contact_nsid":30828,"user_ip":"162.235.54.129","si_login":"704"}]' data-tracking-url='https://services.mypgi.com/TrackingActivities/saveTrackingData/'> <i class="fa fa-credit-card"></i> Account Summary</a>
+                    </li>
+
+                <li class="divider"></li>
+        <li>
+            <a href="https://testimonials.mypgi.com/?source=doctor&doc_Fname=Ray&doc_Lname=Becker&staff_Fname=&staff_Lname=&office_phone=%28410%29+730-4674&email=docrayb%40mac.com&entity_nsid=3612&oid=288539&practice_name=L1++-+Howard+County+Smiles&staff_title=" target="_blank"> <i class="fa fa-edit"></i> Submit a Testimonial</a>
+        </li>
+        <li>
+                        <a class="trackActivity" data-tracking-data='[{"track_code":"referral_link_visited","title":"profile link","notes":"profile link","entity_nsid":3612,"contact_nsid":30828,"user_ip":"162.235.54.129","si_login":"704"}]' data-tracking-url='https://services.mypgi.com/TrackingActivities/saveTrackingData/' href="https://members.mypgi.com/referrals"> <i class="fa fa-bullhorn"></i> Refer a Friend</a>
+        </li>
+        <li class="divider"></li>
+        <!--<li>
+            <a href="https://members.mypgi.com/manage-account">
+            <i class="icon-user"></i> Manage Account</a>
+        </li>-->
+        <li>
+                            <a href="https://members.mypgi.com/account/password"><i class="fa fa-user-secret"></i> Change Password</a>
+                    </li>
+                        <!--li class="divider"></li-->
+		<li>
+			<a href="https://members.mypgi.com/auth/logout"> <i class="icon-key"></i> Log Out </a>
+		</li>
+    </ul>
+</li>
+                                    <!-- END USER PROFILE -->
+
+                                </ul>
+                            </div>
+                            <!-- END TOP NAVIGATION MENU -->
+                        </div>
+                    </div>
+                    <!-- END HEADER TOP -->
+
+                    <!-- BEGIN HEADER MENU -->
+                    <div class="page-header-menu">
+                        <div class="container-fluid">
+                            <!-- BEGIN MEGA MENU -->
+                                                            <!-- DOC: Apply "hor-menu-light" class after the "hor-menu" class below to have a horizontal menu with white background -->
+<!-- DOC: Remove data-hover="dropdown" and data-close-others="true" attributes below to disable the dropdown opening on mouse hover -->
+
+<div class="hor-menu">
+    <ul id="si-doctor-nav" class="nav navbar-nav">
+
+        <!-- Homepage -->
+        <li aria-haspopup="true" class="menu-dropdown classic-menu-dropdown
+            ">
+            <a href="https://members.mypgi.com">  <i class="fas fa-home"></i><br />Home</a>
+        </li>
+
+        <!-- Events / Workshops -->
+        <li aria-haspopup="true" class="menu-dropdown classic-menu-dropdown
+            ">
+            <a href="https://members.mypgi.com/events"> <i class="fad fa-calendar-star"></i><br />Events/Workshops </a>
+        </li>
+
+        <!-- Team Solutions -->
+        <li aria-haspopup="true" class="menu-dropdown classic-menu-dropdown ">
+            <a href="javascript:;">
+                <i class="fa fa-users"></i><br />
+                Team Development
+                <span class="arrow"></span>
+            </a>
+            <ul class="dropdown-menu pull-left"><li>
+                <li aria-haspopup="true" class="">
+                    <a href="https://members.mypgi.com/oss" class="nav-link"> On-Site Trainings </a>
+                </li>
+                                <li aria-haspopup="true" class="">
+                    <a href="https://members.mypgi.com/npm" class="nav-link  "> New Patient Program </a>
+                </li>
+                
+                                                <li aria-haspopup="true" class="" >
+                    <a href="https://members.mypgi.com/university" class="nav-link"> Team Training University</a>
+                </li>
+
+                
+                <li aria-haspopup="true" class="" >
+                    <a href="https://members.mypgi.com/u15-anniversary/summary" class="nav-link"> Universary Contest Results</a>
+                </li>
+
+                <li aria-haspopup="true" class="" >
+                    <a href="https://members.mypgi.com/engagement-multiplier/lessons-for-success" class="nav-link"> Engagement Multiplier Lesson(s)</a>
+                </li>
+
+                                                 <li aria-haspopup="true" class="" >
+                    <a href="https://online.fliphtml5.com/eghwx/unxd/#p=1" target="_blank" class="nav-link">Team Training Catalog</a>
+                </li>
+
+                
+                <li aria-haspopup="true" >
+                    <a href="https://members.mypgi.com/team-manage" class="nav-link"> Manage My Team</a>
+                </li>
+            </ul>
+        </li>
+
+        <!-- Products -->
+                <li aria-haspopup="true" class="menu-dropdown classic-menu-dropdown ">
+            <a href="javascript:;"> <i class="fad fa-plug"></i><br />Products
+                <span class="arrow"></span>
+            </a>
+            <ul class="dropdown-menu pull-left">
+                                <li aria-haspopup="true" class="">
+                    <a href="https://members.mypgi.com/mystery-video-audits" class="nav-link"> Mystery Audits </a>
+                </li>
+            </ul>
+        </li>
+        
+         <!-- Results -->
+        <li aria-haspopup="true" class="menu-dropdown classic-menu-dropdown
+            ">
+            <a href="https://members.mypgi.com/results/dashboard"> <i class="fa-solid fa-chart-simple"></i><br />Results </a>
+        </li>
+
+        <!-- Digital Content Library -->
+        <li aria-haspopup="true" class="menu-dropdown classic-menu-dropdown ">
+            <a href="https://members.mypgi.com/digital-content-library"> <i class="fas fa-album-collection"></i><br />Content Library </a>
+        </li>
+
+        <!-- Rewards -->
+        <li aria-haspopup="true" class="menu-dropdown classic-menu-dropdown
+            active">
+                        <a class="trackActivity" data-tracking-data='[{"track_code":"referral_link_visited","title":"profile link","notes":"profile link","entity_nsid":3612,"contact_nsid":30828,"user_ip":"162.235.54.129","si_login":"704"}]' data-tracking-url='https://services.mypgi.com/TrackingActivities/saveTrackingData/' href="https://members.mypgi.com/referrals"> <i class="fad fa-trophy-alt"></i><br />Refer</a>
+        </li>
+
+        
+        <!-- Support -->
+        <li aria-haspopup="true" class="menu-dropdown classic-menu-dropdown ">
+            <a href="javascript:;"> <i class="fa fa-support"></i><br />Support
+                <span class="arrow"></span>
+            </a>
+            <ul class="dropdown-menu pull-left">
+                <li aria-haspopup="true" class="">
+                    <a href="https://members.mypgi.com/specialist-calls" class="nav-link"> Schedule a Phone Call </a>
+                </li>
+                <li aria-haspopup="true">
+                    <a href="https://support.simembers.com" target="_blank" class="nav-link "> Online Support</a>
+                </li>
+                <li aria-haspopup="true">
+                    <a class="ajax-modal-trigger" data-toggle="modal" href="#ajax-modal" data-url="https://members.mypgi.com/modal/coaching-team">
+                        Coaching Team
+                    </a>
+                </li>
+                <li aria-haspopup="true">
+                    <a href="https://www.dentalintel.com/referral-partner/practice-growth-institute" target="_blank" class="nav-link ">Dental Intelligence Demo</a>
+                </li>
+            </ul>
+        </li>
+
+    </ul>
+</div>                                                        <!-- END MEGA MENU -->
+                        </div>
+                    </div>
+                    <!-- END HEADER MENU -->
+                </div>
+                <!-- END HEADER -->
+            </div>
+        </div>
+
+        <div class="page-wrapper-row full-height">
+            <div class="page-wrapper-middle">
+                <!-- BEGIN CONTAINER -->
+                <div class="page-container">
+                    <!-- BEGIN CONTENT -->
+                    <div class="page-content-wrapper">
+                        <!-- BEGIN CONTENT BODY -->
+                        <!-- BEGIN PAGE HEAD-->
+                        <!-- page full width top header -->
+<style type="text/css">
+.page-top-header h1 {
+    text-transform: uppercase;
+    font-weight: 400;
+    font-size: 19px;
+    color: #FFFFFF;
+    letter-spacing: 7px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0px;
+}
+
+.page-top-header h1 small {
+    color: #FFFFFF;
+}
+
+.page-top-header h1 b {
+    font-weight: 600;
+    font-size: 35px;
+}
+
+.page-top-header {
+    margin-bottom: 0px;
+    width: 100%;
+    margin-left: 0px;
+}
+
+.page-top-header-content {
+    padding: 0px;
+    position: relative;
+    overflow: hidden;
+}
+
+.page-top-header-content img {
+    min-height: 130px;
+    min-width: 1900px;
+    width: 100%;
+}
+
+@media (max-width:991px) {
+    .page-top-header h1 b {
+        font-size: calc(3vw + 1vh) !important;
+    }
+
+    .page-top-header h1 small {
+        font-size: calc(.5vw + 1vh) !important;
+        line-height: calc(.7vw + 1vh) !important;
+        display: block;
+    }
+}
+</style>
+<div class="row page-top-header">
+    <div class="col-lg-12 page-top-header-content">
+        <img src="https://ie.siobj.co/siteimages/members-mypgi-com/public_html/webroot/img/common/banners/pgi/banner-default.jpg?imgeng=/cmpr_0/w_1900" />
+        <h1 class="text-center">
+            <b>Referrals</b>
+            <br /><small>Dashboard</small>
+                    </h1>
+    </div>
+</div>    
+
+
+
+
+    <!-- BEGIN TWO COLUMN SECTION -->
+    <div class="page-content-wrapper">
+      <div class="page-content">
+        <div class="container-fluid">
+
+          <!-- Two Column Row -->
+          <div class="row-flex ref-page-two-col-row">
+
+            <!-- Left Column - Results -->
+            <div class="col-flex-md-6">
+              <h3 class="ref-page-two-col-header font-navy bold">Results</h3>
+              <div class="portlet light portlet-fit ref-page-two-col-box">
+                <!-- Results content will go here -->
+              </div>
+            </div>
+
+            <!-- Right Column - Refer -->
+            <div class="col-flex-md-6">
+              <h3 class="ref-page-two-col-header font-navy bold">Refer</h3>
+              <div class="portlet light portlet-fit ref-page-two-col-box">
+
+                <!-- Logo -->
+                <div class="ref-page-logo-container">
+                  <img src="imgs/pgi-full_logo.png" alt="PGI Logo" class="ref-page-logo">
+                </div>
+
+                <!-- Copy Instructions -->
+                <div class="ref-page-copy-instructions">
+                  <span class="ref-page-copy-large">Share with your friends, specialists, and peers</span>
+                  <span class="ref-page-copy-small">Thank you for sharing</span>
+                </div>
+
+                <!-- Message Box with Footer -->
+                <div class="ref-page-message-wrapper">
+                  <div class="ref-page-message-card">
+                    <div id="invite-message" class="ref-page-invite-message-box">
+                      <!-- Message will be dynamically inserted here -->
+                    </div>
+                    <div class="ref-page-message-footer">
+                      <button id="copy-btn" class="ref-page-copy-btn" onclick="copyToClipboard()">
+                        <i class="fas fa-clipboard"></i> Copy Message
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Link Click Counter -->
+                <div class="ref-page-link-stats">
+                  Your referral link has been opened <strong>12</strong> times.
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+          <!-- End Two Column Row -->
+
+        </div>
+      </div>
+    </div>
+    <!-- END TWO COLUMN SECTION -->
+
+    <script src="script.js"></script>
+  </body>
+</html>
