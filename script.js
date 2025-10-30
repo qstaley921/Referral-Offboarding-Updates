@@ -6,9 +6,10 @@
 // ============================================
 const referralDatabase = [
   { name: "Brian Wycall", referredDate: "9/16/2025", joinedDate: null, consultDate: null },
-  { name: "Brian Wycall", referredDate: "9/16/2025", joinedDate: null, consultDate: null },
   { name: "Yani Pavan", referredDate: "6/24/2025", joinedDate: null, consultDate: null },
   { name: "Kristina Wolf", referredDate: "6/10/2025", joinedDate: "10/10/2025", consultDate: "6/24/2025" },
+  { name: "Sarah Johnson", referredDate: "8/15/2025", joinedDate: "9/01/2025", consultDate: "8/20/2025" },
+  { name: "Michael Chen", referredDate: "7/22/2025", joinedDate: "8/10/2025", consultDate: "7/30/2025" },
   { name: "Kirk Huckel", referredDate: "6/10/2025", joinedDate: null, consultDate: null },
   { name: "Marisela Sinclair", referredDate: "12/13/2024", joinedDate: null, consultDate: null },
   { name: "Ziad Kaady", referredDate: "12/13/2024", joinedDate: null, consultDate: null },
@@ -79,9 +80,52 @@ function updateFooterCounts() {
   const referrals = getReferrals();
   const invites = getInvites();
 
+  // Calculate total earnings for 2025+ referrals
+  let totalEarnings = 0;
+  let yearlyPosition = 0;
+  let hasReached1000 = false;
+  let currentYear = null;
+
+  // Sort by join date (chronological - oldest first)
+  const sortedReferrals = [...referrals].sort((a, b) => {
+    const dateA = new Date(a.joinedDate);
+    const dateB = new Date(b.joinedDate);
+    return dateA - dateB; // Oldest first for pricing calculation
+  });
+
+  sortedReferrals.forEach(person => {
+    const joinYear = new Date(person.joinedDate).getFullYear();
+
+    // Reset for new year
+    if (joinYear !== currentYear) {
+      currentYear = joinYear;
+      yearlyPosition = 0;
+      hasReached1000 = false;
+    }
+
+    yearlyPosition++;
+
+    // Only count 2025 and after
+    if (joinYear >= 2025) {
+      const earnings = calculateEarnings(yearlyPosition, hasReached1000);
+      if (earnings === 1000) hasReached1000 = true;
+      totalEarnings += earnings;
+    }
+  });
+
   // Update the numbers in the footer
   document.querySelector('[data-type="referrals"] .ref-page-stat-number').textContent = referrals.length;
   document.querySelector('[data-type="invites"] .ref-page-stat-number').textContent = invites.length;
+
+  // Update credits - format with k suffix
+  const creditsText = totalEarnings >= 1000 ? `$${(totalEarnings / 1000).toFixed(1)}k` : `$${totalEarnings}`;
+  document.querySelectorAll('.ref-page-stat-number.credits .currency').forEach(el => el.textContent = '$');
+  document.querySelectorAll('.ref-page-stat-number.credits').forEach(el => {
+    el.innerHTML = `<span class="currency">$</span>${(totalEarnings / 1000).toFixed(1)}<span class="suffix">k</span>`;
+  });
+  document.querySelectorAll('.ref-page-stat-number.earned').forEach(el => {
+    el.innerHTML = `<span class="currency">$</span>${(totalEarnings / 1000).toFixed(1)}<span class="suffix">k</span>`;
+  });
 }
 
 // ============================================
@@ -98,6 +142,37 @@ function formatDate(dateString) {
 }
 
 // ============================================
+// CALCULATE EARNINGS
+// ============================================
+function calculateEarnings(yearlyPosition, hasReached1000) {
+  if (hasReached1000) return 1000;
+
+  const earningsMap = {
+    1: 500,
+    2: 650,
+    3: 750,
+    4: 850
+  };
+
+  return earningsMap[yearlyPosition] || 1000;
+}
+
+// ============================================
+// GET EARNINGS COLOR
+// ============================================
+function getEarningsColor(earnings) {
+  const colors = {
+    500: { bg: '#c8e6c9', text: '#2d5f2e', border: '#4caf50' },
+    650: { bg: '#a5d6a7', text: '#1b5e20', border: '#388e3c' },
+    750: { bg: '#81c784', text: '#1b5e20', border: '#2e7d32' },
+    850: { bg: '#66bb6a', text: '#0d3f0e', border: '#2e7d32' },
+    1000: { bg: '#4caf50', text: '#0d3f0e', border: '#1b5e20' }
+  };
+
+  return colors[earnings] || colors[1000];
+}
+
+// ============================================
 // RENDER RESULTS LIST
 // ============================================
 function renderResultsList(type = 'referrals') {
@@ -107,16 +182,73 @@ function renderResultsList(type = 'referrals') {
   // Clear current list
   listContainer.innerHTML = '';
 
-  // Render each entry
+  // Track yearly groupings and position
+  // First, we need to calculate positions based on chronological order (oldest first)
+  const yearlyPositions = new Map();
+  const hasReached1000ByYear = new Map();
+
+  if (type === 'referrals') {
+    const sortedByDate = [...data].sort((a, b) => {
+      const dateA = new Date(a.joinedDate);
+      const dateB = new Date(b.joinedDate);
+      return dateA - dateB; // Oldest first
+    });
+
+    let currentYear = null;
+    let yearlyPosition = 0;
+    let hasReached1000 = false;
+
+    sortedByDate.forEach(person => {
+      const joinYear = new Date(person.joinedDate).getFullYear();
+
+      if (joinYear !== currentYear) {
+        currentYear = joinYear;
+        yearlyPosition = 0;
+        hasReached1000 = false;
+      }
+
+      yearlyPosition++;
+      const earnings = calculateEarnings(yearlyPosition, hasReached1000);
+      if (earnings === 1000) hasReached1000 = true;
+
+      yearlyPositions.set(person.name + person.joinedDate, { position: yearlyPosition, earnings });
+      hasReached1000ByYear.set(joinYear, hasReached1000);
+    });
+  }
+
+  let currentYear = null;
+
+  // Render each entry (in display order - newest first)
   data.forEach((person, index) => {
+    const joinYear = person.joinedDate ? new Date(person.joinedDate).getFullYear() : null;
+
+    // Check if we're starting a new year
+    if (joinYear !== currentYear && currentYear !== null && type === 'referrals') {
+      // Insert divider for previous year
+      const divider = document.createElement('div');
+      divider.className = 'ref-page-result-divider';
+      divider.innerHTML = `<span><i class="fas fa-arrow-up"></i> ${currentYear} Referral Program</span>`;
+      listContainer.appendChild(divider);
+
+    }
+
+    currentYear = joinYear;
+
+    // Get pre-calculated position and earnings
+    const positionData = yearlyPositions.get(person.name + person.joinedDate) || { earnings: 0 };
+    const earnings = positionData.earnings;
+    const earningsColors = getEarningsColor(earnings);
+
+    // Show earnings only for 2025 and after
+    const showEarnings = type === 'referrals' && joinYear >= 2025;
+
     const entry = document.createElement('div');
     const rankNumber = data.length - index;
     const rankPadded = rankNumber.toString().padStart(2, '0');
     const digit1 = rankPadded[0];
     const digit2 = rankPadded[1];
-    const isFirst = index === 0;
 
-    entry.className = `ref-page-result-entry${isFirst ? ' first' : ''}`;
+    entry.className = 'ref-page-result-entry';
 
     entry.innerHTML = `
       <div class="ref-page-result-rank">
@@ -124,22 +256,36 @@ function renderResultsList(type = 'referrals') {
       </div>
       <div class="ref-page-result-info">
         <span class="ref-page-result-name">${person.name}</span>
-        <div class="ref-page-result-dates">
-          <div class="ref-page-chip-group">
-            <span class="ref-page-result-badge">Invited</span><span class="ref-page-result-date">${formatDate(person.referredDate)}</span>
-          </div>
-          ${person.joinedDate ? `
-            <div class="ref-page-chip-group">
-              <span class="ref-page-result-badge">Joined</span><span class="ref-page-result-date">${formatDate(person.joinedDate)}</span>
+        <div class="ref-page-result-chips-wrapper">
+          ${showEarnings ? `
+            <div class="ref-page-result-earnings-wrapper">
+              <div class="ref-page-result-earnings" style="background-color: ${earningsColors.bg}; color: ${earningsColors.text}; border-color: ${earningsColors.border};">+$${earnings}</div>
             </div>
           ` : ''}
+          <div class="ref-page-result-dates">
+            <div class="ref-page-chip-group">
+              <span class="ref-page-result-badge">Invited</span><span class="ref-page-result-date">${formatDate(person.referredDate)}</span>
+            </div>
+            ${person.joinedDate ? `
+              <div class="ref-page-chip-group">
+                <span class="ref-page-result-badge">Joined</span><span class="ref-page-result-date">${formatDate(person.joinedDate)}</span>
+              </div>
+            ` : ''}
+          </div>
         </div>
       </div>
-      ${type === 'referrals' ? '<div class="ref-page-result-earnings">+$750</div>' : ''}
     `;
 
     listContainer.appendChild(entry);
   });
+
+  // Add final divider after last entry if we have referrals
+  if (type === 'referrals' && currentYear !== null) {
+    const divider = document.createElement('div');
+    divider.className = 'ref-page-result-divider';
+    divider.innerHTML = `<span><i class="fas fa-arrow-up"></i> ${currentYear} Referral Program</span>`;
+    listContainer.appendChild(divider);
+  }
 }
 
 // ============================================
