@@ -363,7 +363,7 @@
   }
 
   .ref-page-result-chips-wrapper {
-    flex-direction: row;
+    flex-direction: row-reverse;
     align-items: stretch;
     margin-left: 0;
     gap: 0.5rem;
